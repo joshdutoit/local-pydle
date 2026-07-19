@@ -1,0 +1,7 @@
+services:
+  pydle:
+    build: .
+    ports:
+      - "4173:4173"
+    environment:
+      DOTNET_BIN: /usr/bin/dotnet

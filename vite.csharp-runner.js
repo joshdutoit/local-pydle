@@ -1,12 +1,14 @@
 import { execFile } from "node:child_process";
-import { promises as fs } from "node:fs";
+import { existsSync, promises as fs } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 import { CSHARP_MAX_LINES, countCSharpLines } from "./web-src/lib/lineLimits.js";
 
 const execFileAsync = promisify(execFile);
-const DOTNET_BIN = process.env.DOTNET_BIN || path.join(os.homedir(), ".dotnet", "dotnet");
+const HOME_DOTNET_BIN = path.join(os.homedir(), ".dotnet", "dotnet");
+const DOTNET_BIN =
+  process.env.DOTNET_BIN || (existsSync(HOME_DOTNET_BIN) ? HOME_DOTNET_BIN : "dotnet");
 
 export function csharpRunnerPlugin() {
   return {

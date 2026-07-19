@@ -33,6 +33,30 @@ The app now supports both `Python` and `C#` from the language switcher.
 
 The C# path requires running the app through `npm run dev` or `npm run preview`, not opening the built files directly.
 
+## Docker
+
+Build the image:
+
+```bash
+docker build -t pydle-local .
+```
+
+Run it locally:
+
+```bash
+docker run --rm -p 4173:4173 pydle-local
+```
+
+Then open `http://localhost:4173`.
+
+If you prefer Compose:
+
+```bash
+docker compose up --build
+```
+
+The image includes both Node.js and the `.NET SDK`, so the in-browser Python path and the local C# runner both work inside the container.
+
 ## Run tests
 
 ```bash
