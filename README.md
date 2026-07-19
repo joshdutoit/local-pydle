@@ -9,23 +9,8 @@ This project currently provides:
 - domain models for puzzles, guesses, and stats
 - adapters for the live puzzle API
 - local JSON persistence for sessions and stats
-- an application service that can be reused by CLI, web, or browser automation frontends
-- a solution runner that executes a Python file and renders the result in the terminal
+- an application service that can be reused by web or browser automation frontends
 - a local React app that mirrors the Pydle play flow with a wider editor
-
-## IDE workflow
-
-Edit [solutions/today.py](/Users/mac/PycharmProjects/Pydle/solutions/today.py), then run:
-
-```bash
-uv run python -m pydle_local run solutions/today.py
-```
-
-For a specific puzzle date:
-
-```bash
-uv run python -m pydle_local run solutions/today.py --date 2026-07-19
-```
 
 ## React app
 
